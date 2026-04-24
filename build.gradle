@@ -11,23 +11,22 @@ def baseVersion = '0.1.0'
 def versionOverride = (findProperty('versionOverride') ?: System.getenv('VERSION_OVERRIDE'))?.toString()
 version = versionOverride ?: baseVersion
 
-description = 'Pure-Java WebP decoder (Java 11)'
+description = 'Pure-Java WebP decoder (Java 8)'
 
 repositories {
     mavenCentral()
 }
 
 java {
-    toolchain {
-        languageVersion = JavaLanguageVersion.of(11)
-    }
+    sourceCompatibility = JavaVersion.VERSION_1_8
+    targetCompatibility = JavaVersion.VERSION_1_8
 
     withSourcesJar()
     withJavadocJar()
 }
 
 tasks.withType(JavaCompile).configureEach {
-    options.release.set(11)
+    options.release.set(8)
 }
 
 dependencies {

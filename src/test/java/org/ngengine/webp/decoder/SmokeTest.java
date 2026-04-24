@@ -4,6 +4,7 @@ import org.junit.jupiter.api.Test;
 
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.nio.file.Paths;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -16,7 +17,7 @@ public class SmokeTest {
 
     @Test
     void canReadFixtureBytes() throws Exception {
-        Path p = Path.of(".", "tests", "images");
+        Path p = Paths.get(".", "tests", "images");
         assertTrue(Files.exists(p));
     }
 }

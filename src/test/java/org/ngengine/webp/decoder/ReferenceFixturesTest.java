@@ -10,6 +10,7 @@ import java.io.IOException;
 import java.nio.ByteBuffer;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.nio.file.Paths;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -28,10 +29,10 @@ final class ReferenceFixturesTest {
             "regression/lossless_indexed_4bit_palette",
     })
     void decodeLosslessMatchesReferencePng(String fixture) throws Exception {
-        byte[] webp = Files.readAllBytes(Path.of(".", "tests", "images", fixture + ".webp"));
+        byte[] webp = Files.readAllBytes(Paths.get(".", "tests", "images", fixture + ".webp"));
         DecodedWebP decoded = WebPDecoder.decode(webp);
 
-        PngData ref = readPng(Path.of(".", "tests", "reference", fixture + ".png"));
+        PngData ref = readPng(Paths.get(".", "tests", "reference", fixture + ".png"));
 
         assertEquals(ref.width, decoded.width);
         assertEquals(ref.height, decoded.height);
@@ -58,9 +59,9 @@ final class ReferenceFixturesTest {
             "gallery1/2",
     })
     void decodeLossyMatchesReferencePng(String fixture) throws Exception {
-        byte[] webp = Files.readAllBytes(Path.of(".", "tests", "images", fixture + ".webp"));
+        byte[] webp = Files.readAllBytes(Paths.get(".", "tests", "images", fixture + ".webp"));
         DecodedWebP decoded = WebPDecoder.decode(webp);
-        PngData ref = readPng(Path.of(".", "tests", "reference", fixture + ".png"));
+        PngData ref = readPng(Paths.get(".", "tests", "reference", fixture + ".png"));
 
         assertEquals(ref.width, decoded.width);
         assertEquals(ref.height, decoded.height);

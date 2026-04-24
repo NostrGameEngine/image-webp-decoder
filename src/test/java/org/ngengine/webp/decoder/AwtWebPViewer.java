@@ -13,7 +13,7 @@ public final class AwtWebPViewer {
 
     public static void main(String[] args) throws Exception {
         File file;
-        if (args.length >= 1 && args[0] != null && !args[0].isBlank()) {
+        if (args.length >= 1 && args[0] != null && !args[0].trim().isEmpty()) {
             file = new File(args[0]);
         } else {
             JFileChooser chooser = new JFileChooser();

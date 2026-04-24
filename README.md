@@ -1,6 +1,6 @@
 # image-webp-java
 
-Pure-Java WebP **still image** decoder for **Java 11+**.
+Pure-Java WebP **still image** decoder for **Java 8+**.
 It is a mostly machine-translated port of the Rust library [image-rs/image-webp](https://github.com/image-rs/image-webp), with only limited manual review. As a result, this port may still contain bugs and decoding differences, including issues not present in the original library.
 
 
@@ -26,9 +26,9 @@ import org.ngengine.webp.decoder.WebPDecoder;
 
 import java.nio.ByteBuffer;
 import java.nio.file.Files;
-import java.nio.file.Path;
+import java.nio.file.Paths;
 
-byte[] webp = Files.readAllBytes(Path.of("image.webp"));
+byte[] webp = Files.readAllBytes(Paths.get("image.webp"));
 
 // Default allocator uses ByteBuffer.allocate(...)
 DecodedWebP decoded = WebPDecoder.decode(webp);
@@ -49,4 +49,3 @@ ByteBuffer rgba = decoded.rgba; // position=0, limit=width*height*4
 ## License
 
 MIT
-

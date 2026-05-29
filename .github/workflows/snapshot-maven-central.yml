@@ -1,6 +1,8 @@
 name: Snapshot (Maven Central)
 
 on:
+  schedule:
+    - cron: '47 2 * * 0'
   push:
   workflow_dispatch:
 

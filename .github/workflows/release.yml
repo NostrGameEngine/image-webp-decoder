@@ -30,11 +30,12 @@ jobs:
 
       - name: Publish + release on Maven Central
         env:
+          ORG_GRADLE_PROJECT_ngeRegistryToken: ${{ secrets.NGE_MAVEN_PUBLISH_TOKEN }}
           SONATYPE_USERNAME: ${{ secrets.SONATYPE_USERNAME }}
           SONATYPE_PASSWORD: ${{ secrets.SONATYPE_PASSWORD }}
           SIGNING_KEY: ${{ secrets.GPG_PRIVATE_KEY }}
           SIGNING_PASSWORD: ${{ secrets.GPG_PASSPHRASE }}
-        run: ./gradlew --no-daemon -PversionOverride=${{ steps.version.outputs.version }} publishToSonatype closeAndReleaseSonatypeStagingRepository
+        run: ./gradlew --no-daemon -PversionOverride=${{ steps.version.outputs.version }} publishToSonatype closeAndReleaseSonatypeStagingRepository ${{ secrets.NGE_MAVEN_PUBLISH_TOKEN != '' && 'publishAllPublicationsToNgeRegistryRepository' || '' }}
 
   publish-github-packages:
     runs-on: ubuntu-latest

@@ -26,8 +26,9 @@ jobs:
 
       - name: Publish snapshot to Sonatype
         env:
+          ORG_GRADLE_PROJECT_ngeRegistryToken: ${{ secrets.NGE_MAVEN_PUBLISH_TOKEN }}
           SONATYPE_USERNAME: ${{ secrets.SONATYPE_USERNAME }}
           SONATYPE_PASSWORD: ${{ secrets.SONATYPE_PASSWORD }}
           SIGNING_KEY: ${{ secrets.GPG_PRIVATE_KEY }}
           SIGNING_PASSWORD: ${{ secrets.GPG_PASSPHRASE }}
-        run: ./gradlew --no-daemon -PversionOverride=${{ steps.version.outputs.snapshot }} publishToSonatype
+        run: ./gradlew --no-daemon -PversionOverride=${{ steps.version.outputs.snapshot }} publishToSonatype ${{ secrets.NGE_MAVEN_PUBLISH_TOKEN != '' && 'publishAllPublicationsToNgeRegistryRepository' || '' }}

@@ -5,16 +5,21 @@ plugins {
     id 'io.github.gradle-nexus.publish-plugin' version '2.0.0'
 }
 
+apply from: 'gradle/nge-release-repositories.gradle'
+
 group = 'org.ngengine'
 
 def baseVersion = '0.1.0'
 def versionOverride = (findProperty('versionOverride') ?: System.getenv('VERSION_OVERRIDE'))?.toString()
 version = versionOverride ?: baseVersion
+if (ngeReleaseCandidate && (!versionOverride || versionOverride =~ /(?i)-(SNAPSHOT|RC)(?:$|[-.])/)) {
+    throw new GradleException('Set -PversionOverride to the final artifact version for an RC build')
+}
 
 description = 'Pure-Java WebP decoder (Java 8)'
 
 repositories {
-    mavenCentral()
+    ngeDependencyRepositories(delegate, version.toString().endsWith('-SNAPSHOT') || !versionOverride)
 }
 
 java {
@@ -94,6 +99,10 @@ publishing {
     }
 
     repositories {
+        if (ngeReleaseCandidate) {
+            ngeStagingPublication(delegate)
+            return
+        }
         def githubRepo = System.getenv('GITHUB_REPOSITORY')
         if (githubRepo != null) {
             maven {
@@ -118,7 +127,7 @@ signing {
     }
 }
 
-nexusPublishing {
+if (!ngeReleaseCandidate) nexusPublishing {
     repositories {
         sonatype {
             nexusUrl = uri('https://ossrh-staging-api.central.sonatype.com/service/local/')
@@ -127,5 +136,11 @@ nexusPublishing {
             username = (System.getenv('SONATYPE_USERNAME') ?: findProperty('sonatypeUsername'))?.toString()
             password = (System.getenv('SONATYPE_PASSWORD') ?: findProperty('sonatypePassword'))?.toString()
         }
+    }
+}
+
+if (ngeReleaseCandidate) {
+    tasks.register('publishReleaseCandidate') {
+        dependsOn 'publishAllPublicationsToNgeStagingRepository'
     }
 }
